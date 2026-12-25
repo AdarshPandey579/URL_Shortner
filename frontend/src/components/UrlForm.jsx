@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import axios from 'axios'
+import { createShortURL } from '../api/shortURL.api'
 
 const UrlForm = () => {
     const [url, setUrl] = useState('')
@@ -29,14 +29,13 @@ const UrlForm = () => {
 
         setIsLoading(true)
         try {
-            const response  = await axios.post('/api/shorten', { originalUrl : url });
-            console.log(response);
+            const data  = await createShortURL(url);
 
-            if (!response.data.shortUrl) {
+            if (!data.shortUrl) {
                 throw new Error('Could not shorten that link. Please try again.')
             }
 
-            setShortUrl(`${window.location.origin}/api/${response.data.shortUrl}`)
+            setShortUrl(`${window.location.origin}/api/${data.shortUrl}`)
         } catch (requestError) {
             setError(requestError.message || 'Something went wrong. Please try again.')
         } finally {
