@@ -1,6 +1,6 @@
-import axios from 'axios'
+import axiosInstance from "../utils/axiosInstance";
 
 export const createShortURL = async (url) => {
-    const {data} = await axios.post('/api/shorten', { originalUrl : url });
+    const {data} = await axiosInstance.post('/api/shorten', { originalUrl : url });
     return data;
 }
