@@ -1,0 +1,21 @@
+import express from 'express';
+import dotenv from 'dotenv';
+import cors from 'cors';
+
+dotenv.config();
+
+import connectDB from './src/config/mongo.config.js';
+import shortURLRouter from './src/router/shortURL.route.js';
+
+const app = express();
+
+app.listen(process.env.PORT || 5000, () => {
+  connectDB();
+  console.log(`Server running on port ${process.env.PORT || 5000}`);
+});
+
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use("/api", shortURLRouter);

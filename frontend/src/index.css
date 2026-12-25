@@ -1,0 +1,383 @@
+@import 'tailwindcss';
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172522;
+  background: #f7f8f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 47%, rgba(224, 239, 226, 0.62), transparent 49%),
+    #f7f8f5;
+}
+
+.topbar {
+  display: flex;
+  width: min(1120px, calc(100% - 64px));
+  height: 88px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #172522;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -1.2px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 10px;
+  background: #d8f16a;
+  color: #1c3323;
+}
+
+.brand-mark svg {
+  width: 19px;
+  height: 19px;
+}
+
+.brand-period {
+  color: #83a834;
+}
+
+.topbar-note {
+  color: #828b84;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.hero {
+  display: flex;
+  width: min(760px, calc(100% - 40px));
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: -18px auto 0;
+  padding: 48px 0 70px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  color: #526b3e;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 1.65px;
+}
+
+.eyebrow span,
+.success-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8db640;
+}
+
+h1 {
+  margin: 0;
+  color: #1a2924;
+  font-size: clamp(46px, 7vw, 72px);
+  font-weight: 690;
+  letter-spacing: -4.7px;
+  line-height: 1.07;
+}
+
+h1 span {
+  color: #6d8d45;
+}
+
+.intro {
+  margin: 20px 0 34px;
+  color: #77817a;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.shorten-card {
+  width: 100%;
+  padding: 25px;
+  border: 1px solid #e8ebe4;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 55px rgba(31, 51, 37, 0.08), 0 2px 6px rgba(31, 51, 37, 0.03);
+  text-align: left;
+}
+
+.shorten-card label {
+  display: block;
+  margin: 0 0 11px 2px;
+  color: #3e4c44;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.input-row {
+  display: flex;
+  min-height: 60px;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 16px;
+  border: 1px solid #e2e7df;
+  border-radius: 11px;
+  background: #fff;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input-row:focus-within {
+  border-color: #9ab76d;
+  box-shadow: 0 0 0 3px rgba(154, 183, 109, 0.15);
+}
+
+.input-icon {
+  display: flex;
+  flex: 0 0 auto;
+  color: #9aa49c;
+}
+
+.input-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.input-row input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #24352b;
+  font-size: 14px;
+}
+
+.input-row input::placeholder {
+  color: #aab1ab;
+}
+
+.input-row > button {
+  display: inline-flex;
+  min-height: 46px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 0 19px;
+  border: 0;
+  border-radius: 8px;
+  background: #263d2d;
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 650;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.input-row > button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #35553d;
+}
+
+.input-row > button:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.input-row > button span {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.form-message {
+  margin: 12px 2px 0;
+  font-size: 13px;
+}
+
+.error {
+  color: #ae4238;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid #e3ebd8;
+  border-radius: 11px;
+  background: #f8fbf4;
+}
+
+.result-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 11px;
+  color: #627650;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.success-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.result-row a {
+  overflow: hidden;
+  color: #355a37;
+  font-size: 14px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-button {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 1px solid #dfe7d7;
+  border-radius: 7px;
+  background: #fff;
+  color: #435b3d;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.copy-button:hover {
+  background: #f0f5e9;
+}
+
+.trust-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 23px;
+  color: #89928a;
+  font-size: 12px;
+}
+
+.trust-note svg {
+  width: 17px;
+  height: 17px;
+  color: #91a876;
+}
+
+footer {
+  padding: 0 20px 24px;
+  color: #9aa19b;
+  font-size: 11px;
+  letter-spacing: 0.25px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    width: calc(100% - 40px);
+    height: 72px;
+  }
+
+  .topbar-note {
+    font-size: 12px;
+  }
+
+  .hero {
+    width: calc(100% - 32px);
+    margin-top: 0;
+    padding: 42px 0 58px;
+  }
+
+  h1 {
+    letter-spacing: -3px;
+  }
+
+  .intro {
+    max-width: 300px;
+    margin: 16px 0 27px;
+    font-size: 14px;
+  }
+
+  .shorten-card {
+    padding: 18px;
+  }
+
+  .input-row {
+    min-height: 56px;
+    gap: 9px;
+    padding-left: 12px;
+  }
+
+  .input-row input {
+    font-size: 13px;
+  }
+
+  .input-row > button {
+    min-height: 42px;
+    gap: 7px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .input-row {
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+
+  .input-row input {
+    flex: 1;
+  }
+
+  .input-row > button {
+    width: 100%;
+  }
+}
