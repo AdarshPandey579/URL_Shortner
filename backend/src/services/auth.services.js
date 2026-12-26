@@ -1,0 +1,45 @@
+import userModel from '../model/user.model.js'
+import jwt from 'jsonwebtoken';
+import bcrypt from "bcryptjs";
+
+const registerUser = async (name, email, password)=>{
+    if (!name || !email || !password) {
+        throw new Error("All fields are required");
+    }
+
+    const alreadyExists = await userModel.findOne({
+        $or:[{ email }, { name }]
+    });
+    if (alreadyExists) {
+        throw new Error("User already exists");
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const user = await userModel.create({
+        name,
+        email,
+        password: hashedPassword
+    });
+
+    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {expiresIn: "1d"});
+    return token;
+}
+
+const loginUser = async (email, password)=>{
+    if (!email || !password) {
+        throw new Error("All fields are required");
+    }
+    const user = await userModel.findOne({ email });
+    if (!user) {
+        throw new Error("Invalid credentials");
+    }
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+        throw new Error("Invalid credentials");
+    }
+    
+    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {expiresIn: "1d"});
+    return token;
+}
+
+export default { registerUser, loginUser };

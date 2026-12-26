@@ -1,0 +1,44 @@
+import userService from '../services/auth.services.js';
+
+const register = async (req, res)=>{
+    try {
+        const { name, email, password } = req.body;
+        const token = await userService.registerUser(name, email, password);
+        res.cookie("token", token,{
+            httpOnly: true,
+            secure: true,
+            sameSite: "none"
+        })
+        return res.status(201).json({
+            message: "User registered successfully",
+            token
+        });
+
+    } catch (error) {
+        return res.status(400).json({
+            message: error.message
+        });
+    }
+}
+
+const login = async (req, res)=>{
+    try {
+        const { email, password } = req.body;
+        const token = await userService.loginUser(email, password);
+        res.cookie("token", token,{
+            httpOnly: true,
+            secure: true,
+            sameSite: "none"
+        })
+        return res.status(200).json({ 
+            message: "User logged in successfully",
+        });
+
+    } catch (error) {
+        return res.status(400).json({
+            message: error.message
+        });
+    }
+}
+
+export default {register, login};
