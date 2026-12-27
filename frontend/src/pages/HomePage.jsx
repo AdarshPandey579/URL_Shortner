@@ -5,8 +5,6 @@ const HomePage = ({ isAuthenticated, user, onLogin, onLogout }) => {
   const handleLogout = async () => {
     try {
       await apiLogoutUser();
-
-      // Update parent authentication state
       onLogout();
 
     } catch (error) {
