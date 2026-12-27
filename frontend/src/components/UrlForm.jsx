@@ -21,7 +21,6 @@ const UrlForm = () => {
             setError('Enter a valid URL, including https://')
             return
         }
-
         if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
             setError('Only HTTP and HTTPS links can be shortened.')
             return
@@ -29,15 +28,20 @@ const UrlForm = () => {
 
         setIsLoading(true)
         try {
-            const data  = await createShortURL(url);
-
+            const data = await createShortURL(url);
             if (!data.shortUrl) {
                 throw new Error('Could not shorten that link. Please try again.')
             }
-
             setShortUrl(`https://snip-backend-rjeb.onrender.com/api/${data.shortUrl}`)
         } catch (requestError) {
-            setError(requestError.message || 'Something went wrong. Please try again.')
+            if (requestError.response?.status === 401) {
+                setError('Please login to shorten URLs.');
+            } else {
+                setError(
+                    requestError.response?.data?.message ||
+                    'Something went wrong. Please try again.'
+                );
+            }
         } finally {
             setIsLoading(false)
         }

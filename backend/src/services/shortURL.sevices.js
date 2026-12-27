@@ -9,7 +9,7 @@ const create = async (originalUrl, userId) =>{
     }
 
     // not exist create it
-    const shortUrl = generateRandomString(7);
+    const shortUrl = generateRandomString(5);
     const newShortURL = new shortURLModel({
         originalUrl,
         shortUrl,
