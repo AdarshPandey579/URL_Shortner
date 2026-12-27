@@ -19,7 +19,6 @@ const create = async (originalUrl, userId) =>{
     return shortUrl;
 }
 
-
 const get = async (id) => {
     return await shortURLModel.findOne({ shortUrl: id });
 };
