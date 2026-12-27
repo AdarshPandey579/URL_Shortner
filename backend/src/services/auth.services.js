@@ -8,7 +8,7 @@ const registerUser = async (name, email, password)=>{
     }
 
     const normalizedName = name.trim();
-    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedEmail = email.trim();
 
     if (!normalizedName || !normalizedEmail) {
         throw new Error("All fields are required");
@@ -34,7 +34,7 @@ const loginUser = async (email, password)=>{
     if (!email || !password) {
         throw new Error("All fields are required");
     }
-    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedEmail = email.trim();
     const user = await userModel.findOne({ email: normalizedEmail });
     if (!user) {
         throw new Error("Invalid credentials");
