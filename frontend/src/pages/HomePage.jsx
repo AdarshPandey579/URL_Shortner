@@ -53,7 +53,7 @@ const HomePage = ({ isAuthenticated, user, onLogin, onLogout }) => {
           </div>
         </section>
 
-        <footer>Shorten the link. Keep the destination.</footer>
+        <footer>Made with ❤️ by Adarsh...</footer>
       </main>
     </div>
   )
