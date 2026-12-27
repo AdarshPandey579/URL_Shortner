@@ -1,5 +1,12 @@
 import userService from '../services/auth.services.js';
 
+const checkAuth = async (req, res) => {
+    return res.status(200).json({
+        authenticated: true,
+        user: req.user
+    });
+};
+
 const register = async (req, res)=>{
     try {
         const { name, email, password } = req.body;
@@ -40,4 +47,4 @@ const login = async (req, res)=>{
     }
 }
 
-export default {register, login};
+export default { checkAuth, register, login };

@@ -26,7 +26,7 @@ const registerUser = async (name, email, password)=>{
         password: hashedPassword
     });
 
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {expiresIn: "1d"});
+    const token = jwt.sign({ id: user._id, name : user.name }, process.env.JWT_SECRET, {expiresIn: "1d"});
     return token;
 }
 
@@ -44,7 +44,7 @@ const loginUser = async (email, password)=>{
         throw new Error("Invalid credentials");
     }
     
-    const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {expiresIn: "1d"});
+    const token = jwt.sign({ id: user._id, name: user.name }, process.env.JWT_SECRET, {expiresIn: "1d"});
     return token;
 }
 

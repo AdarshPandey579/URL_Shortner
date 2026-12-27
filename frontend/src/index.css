@@ -32,6 +32,10 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+.topbar strong {
+    color: #557A3D;
+}
+
 .page-shell {
   display: flex;
   min-height: 100vh;

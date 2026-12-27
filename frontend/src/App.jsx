@@ -1,20 +1,47 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import HomePage from './pages/HomePage'
 import LoginForm from './components/LoginForm'
 import RegistrationForm from './components/RegistrationForm'
+import { apiCheckAuth  } from './api/auth.api.js'
 
 const App = () => {
-  const [authView, setAuthView] = useState(null)
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [user, setUser] = useState(null); // user name
+  const [authView, setAuthView] = useState(null) // open login or registration form.
+  const [isAuthenticated, setIsAuthenticated] = useState(false) // set profile photo after login.
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const verifyAuth = async () => {
+      try {
+        const data = await apiCheckAuth();
+        setIsAuthenticated(true);
+        setUser(data.user);
+      } catch (error) {
+        console.log(error);
+        setIsAuthenticated(false);
+        setUser(null);
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    verifyAuth()
+  }, [])
+
+  if (loading) {
+    return <div>Checking authentication...</div>
+  }
 
   if (authView === 'login') {
     return (
       <LoginForm
         onBack={() => setAuthView(null)}
         onSwitch={() => setAuthView('register')}
-        onLoginSuccess={() => {
-          setIsAuthenticated(true)
-          setAuthView(null)
+        onLoginSuccess={async () => {
+          const data = await apiCheckAuth();
+          setIsAuthenticated(true);
+          setUser(data.user);
+          setAuthView(null);
         }}
       />
     )
@@ -32,6 +59,7 @@ const App = () => {
   return (
     <HomePage
       isAuthenticated={isAuthenticated}
+      user={user}
       onLogin={() => setAuthView('login')}
     />
   )

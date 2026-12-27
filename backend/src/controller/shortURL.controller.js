@@ -1,9 +1,9 @@
 import shortURLService from "../services/shortURL.sevices.js";
 
 const shortenURL = async (req, res) => {
-    const userId = req.user.id;
+    const { id } = req.user;
     const { originalUrl } = req.body;
-    const shortUrl = await shortURLService.create(originalUrl, userId);
+    const shortUrl = await shortURLService.create(originalUrl, id);
     res.status(201).json({ shortUrl });
 };
 
