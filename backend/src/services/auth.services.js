@@ -7,17 +7,22 @@ const registerUser = async (name, email, password)=>{
         throw new Error("All fields are required");
     }
 
-    const alreadyExists = await userModel.findOne({
-        $or:[{ email }, { name }]
-    });
+    const normalizedName = name.trim();
+    const normalizedEmail = email.trim().toLowerCase();
+
+    if (!normalizedName || !normalizedEmail) {
+        throw new Error("All fields are required");
+    }
+
+    const alreadyExists = await userModel.findOne({ email: normalizedEmail });
     if (alreadyExists) {
         throw new Error("User already exists");
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const user = await userModel.create({
-        name,
-        email,
+        name: normalizedName,
+        email: normalizedEmail,
         password: hashedPassword
     });
 
@@ -29,7 +34,8 @@ const loginUser = async (email, password)=>{
     if (!email || !password) {
         throw new Error("All fields are required");
     }
-    const user = await userModel.findOne({ email });
+    const normalizedEmail = email.trim().toLowerCase();
+    const user = await userModel.findOne({ email: normalizedEmail });
     if (!user) {
         throw new Error("Invalid credentials");
     }

@@ -1,6 +1,6 @@
 import UrlForm from '../components/UrlForm'
 
-const HomePage = () => {
+const HomePage = ({ isAuthenticated, onLogin }) => {
   return (
     <div>
       <main className="page-shell">
@@ -13,7 +13,18 @@ const HomePage = () => {
           </span>
           <span>snip<span className="brand-period">.</span></span>
         </a>
-        <span className="topbar-note">Made by ❤️</span>
+        {isAuthenticated ? (
+          <button className="profile-button" type="button" aria-label="Open profile">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="1.7" />
+              <path d="M4 21a8 8 0 0 1 16 0" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            </svg>
+          </button>
+        ) : (
+          <button className="topbar-login" type="button" onClick={onLogin}>
+            Sign in
+          </button>
+        )}
       </header>
 
       <section className="hero" aria-labelledby="page-title">
