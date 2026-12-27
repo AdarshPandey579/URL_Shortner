@@ -35,7 +35,7 @@ const UrlForm = () => {
                 throw new Error('Could not shorten that link. Please try again.')
             }
 
-            setShortUrl(`${window.location.origin}/api/${data.shortUrl}`)
+            setShortUrl(`https://snip-backend-rjeb.onrender.com/api/${data.shortUrl}`)
         } catch (requestError) {
             setError(requestError.message || 'Something went wrong. Please try again.')
         } finally {
