@@ -17,22 +17,16 @@ const App = () => {
         setIsAuthenticated(true);
         setUser(data.user);
       } catch (error) {
-        if (error.response?.status === 401) {
-          setIsAuthenticated(false);
-          setUser(null);
-        } else {
+        setIsAuthenticated(false);
+        setUser(null);
+        if (error.response?.status !== 401) {
           console.error("Auth verification failed:", error);
-          setIsAuthenticated(false);
-          setUser(null);
         }
-
       } finally {
         setLoading(false);
       }
     };
-
     verifyAuth();
-
   }, []);
 
   if (loading) {
