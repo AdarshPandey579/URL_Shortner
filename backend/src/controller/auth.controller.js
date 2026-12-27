@@ -2,7 +2,6 @@ import userService from '../services/auth.services.js';
 
 const checkAuth = async (req, res) => {
     return res.status(200).json({
-        authenticated: true,
         user: req.user
     });
 };
@@ -47,4 +46,14 @@ const login = async (req, res)=>{
     }
 }
 
-export default { checkAuth, register, login };
+const logout = async (req, res) => {
+    const token = req.cookies.token;
+    if (!token) {
+        return res.status(400).json({ message: "No token found" });
+    }
+    res.clearCookie("token");
+    res.status(200).json({ message: "User logged out successfully" });
+    
+}
+
+export default { checkAuth, register, login, logout };

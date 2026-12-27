@@ -13,4 +13,7 @@ authRouter.post('/register', authController.register);
 // localhost:5000/api/user/login
 authRouter.post('/login', authController.login);
 
+// localhost:5000/api/user/logout
+authRouter.get('/logout', authController.logout);
+
 export default authRouter;

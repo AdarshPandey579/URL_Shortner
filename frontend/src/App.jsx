@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import HomePage from './pages/HomePage'
 import LoginForm from './components/LoginForm'
 import RegistrationForm from './components/RegistrationForm'
-import { apiCheckAuth  } from './api/auth.api.js'
+import { apiCheckAuth } from './api/auth.api.js'
 
 const App = () => {
   const [user, setUser] = useState(null); // user name
@@ -61,6 +61,10 @@ const App = () => {
       isAuthenticated={isAuthenticated}
       user={user}
       onLogin={() => setAuthView('login')}
+      onLogout={() => {
+        setIsAuthenticated(false);
+        setUser(null);
+      }}
     />
   )
 }

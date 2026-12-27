@@ -1,6 +1,18 @@
 import UrlForm from '../components/UrlForm'
+import {apiLogoutUser} from '../api/logout.api.js'
 
-const HomePage = ({ isAuthenticated, user, onLogin }) => {
+const HomePage = ({ isAuthenticated, user, onLogin, onLogout }) => {
+  const handleLogout = async () => {
+    try {
+      await apiLogoutUser();
+
+      // Update parent authentication state
+      onLogout();
+
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
+  }
   return (
     <div>
       <main className="page-shell">
@@ -14,7 +26,10 @@ const HomePage = ({ isAuthenticated, user, onLogin }) => {
             <span>snip<span className="brand-period">.</span></span>
           </a>
           {isAuthenticated ? (
-            <strong> {user?.name} </strong>
+            <div>
+              <strong> {user?.name} </strong>
+              <button className="topbar-login" type="button" onClick={handleLogout}> Logout </button>
+            </div>
           ) : (
             <button className="topbar-login" type="button" onClick={onLogin}> Sign in </button>
           )}
