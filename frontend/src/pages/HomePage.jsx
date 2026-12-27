@@ -30,7 +30,7 @@ const HomePage = ({ isAuthenticated, user, onLogin, onLogout }) => {
           {isAuthenticated ? (
             <div>
               <strong> {user?.name} </strong>
-              <button className="topbar-login" type="button" onClick={handleLogout} disabled={loading}> {loading ? 'Login out...' : 'Logout'} </button>
+              <button className="topbar-login" type="button" onClick={handleLogout} disabled={loading}> {loading ? 'Loging out...' : 'Logout'} </button>
             </div>
           ) : (
             <button className="topbar-login" type="button" onClick={onLogin}> Sign in </button>
