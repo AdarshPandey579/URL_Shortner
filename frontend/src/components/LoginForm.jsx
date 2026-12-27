@@ -57,9 +57,6 @@ const LoginForm = ({ onBack, onSwitch, onLoginSuccess }) => {
                             {showPassword ? 'Hide' : 'Show'}
                         </button>
                     </div>
-                    <div className="auth-options">
-                        <button type="button" className="text-button">Forgot password?</button>
-                    </div>
                     {message && <p className="auth-message" role="status">{message}</p>}
                     <button className="auth-submit" type="submit" disabled={loading}> {loading ? 'Signing in...' : 'Sign in'} <span aria-hidden="true">→</span></button>
                 </form>

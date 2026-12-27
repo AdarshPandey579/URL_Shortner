@@ -1,14 +1,18 @@
+import { useState } from 'react'
 import UrlForm from '../components/UrlForm'
-import {apiLogoutUser} from '../api/logout.api.js'
+import { apiLogoutUser } from '../api/logout.api.js'
 
 const HomePage = ({ isAuthenticated, user, onLogin, onLogout }) => {
+  const [loading, setLoading] = useState(false)
   const handleLogout = async () => {
+    setLoading(true)
     try {
       await apiLogoutUser();
       onLogout();
-
     } catch (error) {
       console.error("Logout failed:", error);
+    } finally {
+      setLoading(false)
     }
   }
   return (
@@ -26,7 +30,7 @@ const HomePage = ({ isAuthenticated, user, onLogin, onLogout }) => {
           {isAuthenticated ? (
             <div>
               <strong> {user?.name} </strong>
-              <button className="topbar-login" type="button" onClick={handleLogout}> Logout </button>
+              <button className="topbar-login" type="button" onClick={handleLogout} disabled={loading}> {loading ? 'Login out...' : 'Logout'} </button>
             </div>
           ) : (
             <button className="topbar-login" type="button" onClick={onLogin}> Sign in </button>
