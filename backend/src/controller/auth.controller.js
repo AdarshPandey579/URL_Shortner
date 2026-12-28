@@ -51,12 +51,7 @@ const logout = async (req, res) => {
     if (!token) {
         return res.status(400).json({ message: "No token found" });
     }
-    res.clearCookie("token", {
-        httpOnly: true,
-        secure: true,
-        sameSite: "none",
-        path: "/"
-    });
+    res.clearCookie("token",);
     res.status(200).json({ message: "User logged out successfully" });
     
 }
