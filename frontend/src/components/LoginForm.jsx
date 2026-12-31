@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 
 const LoginForm = ({ onBack, onSwitch, onLoginSuccess }) => {
     const { refreshAuth } = useAuth()
-    const [form, setForm] = useState({ email: 'ap5989318@gmail.com', password: 'Adarsh@123' })
+    const [form, setForm] = useState({ email: '', password: '' })
     const [showPassword, setShowPassword] = useState(false)
     const [message, setMessage] = useState('')
     const [loading, setLoading] = useState(false)
