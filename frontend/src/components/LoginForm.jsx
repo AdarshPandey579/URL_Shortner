@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { apiLoginUser } from '../api/login.api.js'
+import { useAuth } from '../context/AuthContext.jsx'
 
 const LoginForm = ({ onBack, onSwitch, onLoginSuccess }) => {
-    const [form, setForm] = useState({ email: '', password: '' })
+    const { refreshAuth } = useAuth()
+    const [form, setForm] = useState({ email: 'ap5989318@gmail.com', password: 'Adarsh@123' })
     const [showPassword, setShowPassword] = useState(false)
     const [message, setMessage] = useState('')
     const [loading, setLoading] = useState(false)
@@ -17,8 +19,9 @@ const LoginForm = ({ onBack, onSwitch, onLoginSuccess }) => {
         setLoading(true)
         try {
             const data = await apiLoginUser(form);
+            await refreshAuth()
             setMessage(data.message || 'Welcome back!')
-            onLoginSuccess()
+            await onLoginSuccess()
         } catch (error) {
             setMessage(error.response?.data?.message || 'Unable to sign in. Please try again.')
         } finally {

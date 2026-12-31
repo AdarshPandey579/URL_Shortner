@@ -57,7 +57,6 @@ const logout = async (req, res) => {
         sameSite: "none",
     });
     res.status(200).json({ message: "User logged out successfully" });
-    
 }
 
 export default { checkAuth, register, login, logout };
