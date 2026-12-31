@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { createShortURL } from '../api/shortURL.api'
+import { useAuth } from '../context/AuthContext'
 
 const UrlForm = () => {
+    const {user} = useAuth();
     const [url, setUrl] = useState('')
     const [shortUrl, setShortUrl] = useState('')
     const [error, setError] = useState('')
@@ -83,7 +85,7 @@ const UrlForm = () => {
                 </div>
                 {error && <p className="form-message error" id="form-error" role="alert">{error}</p>}
 
-                {shortUrl && (
+                {user && shortUrl && (
                     <div className="result" aria-live="polite">
                         <div className="result-heading">
                             <span className="success-dot" />
